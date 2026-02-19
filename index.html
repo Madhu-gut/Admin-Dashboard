@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <h2>AdminPro</h2>
+        <ul id="menu">
+            <li class="active" data-page="dashboard">Dashboard</li>
+            <li data-page="analytics">Analytics</li>
+            <li data-page="users">Users</li>
+            <li data-page="settings">Settings</li>
+        </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header>
+            <button id="menuBtn">☰</button>
+            <h1 id="pageTitle">Dashboard</h1>
+            <button id="themeToggle">🌙</button>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+            <div class="cards">
+                <div class="card">Users: <span id="userCount">0</span></div>
+                <div class="card">Revenue: $12,450</div>
+                <div class="card">Orders: 320</div>
+                <div class="card">Visits: 8,432</div>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="page" id="analytics">
+            <div class="charts">
+                <canvas id="barChart"></canvas>
+                <canvas id="lineChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Users -->
+        <section class="page" id="users">
+
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <button type="submit">Save</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="settings">
+            <h2>Settings</h2>
+            <button onclick="toggleTheme()">Toggle Light/Dark Mode</button>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
